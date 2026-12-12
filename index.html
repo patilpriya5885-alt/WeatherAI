@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Weather, made clear. Get live conditions and a seven-day forecast for any city.">
+    <title>WeatherAI — Weather, made clear</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23477bf4'/%3E%3Cpath d='M8 20a6 6 0 0 1 1-12 8 8 0 0 1 15 3 5 5 0 0 1-1 9H8Z' fill='white'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="WeatherAI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M8.2 19.8a6.1 6.1 0 0 1 1-12.1 8 8 0 0 1 15.4 2.5 5.2 5.2 0 0 1-.7 10.3H8.2Z" fill="currentColor"/><path d="m13 24-1.4 3.2M20.5 24l-1.4 3.2" stroke="#78A8FF" stroke-linecap="round" stroke-width="2.2"/></svg>
+          </span>
+          <span>weather<span class="brand-accent">ai</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> Live weather, wherever you are</div>
+        <a class="about-link" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Data by Open-Meteo <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">YOUR DAY, FORECAST</p>
+          <h1>Weather, <span>made clear.</span></h1>
+          <p class="intro-copy">A little more sunshine in your planning. Get the forecast for any city, anytime.</p>
+          <form class="search-form" id="search-form" role="search">
+            <label class="sr-only" for="city-input">Search city</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="city-input" name="city" type="search" placeholder="Search a city..." value="Sangli" autocomplete="off" required>
+            <button type="submit" class="search-button">Get forecast <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="weather-content" id="weather-content" aria-live="polite" aria-busy="true">
+          <div class="loading-card">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Finding your forecast...</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Made for clearer days <span aria-hidden="true">☀</span></span>
+        <span>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+      </footer>
+    </div>
+  </body>
+</html>
